@@ -46,9 +46,9 @@ class PerformanceTest {
 
         val djvuBook = DjvuBook(djvuFile.path)
         Log.d(javaClass.name, "Book creation took ${System.currentTimeMillis()} milliseconds")
-        djvuBook.id
+        djvuBook.getId()
         val djvuBookSource = DjvuBookSource(djvuFile.path)
-        val bookRecord = BookRecord(djvuBook.id, 0, djvuBook.pagesCount, djvuBook.getName(), djvuBook.getPath())
+        val bookRecord = BookRecord(djvuBook.getId(), 0, djvuBook.getPagesCount(), djvuBook.getName(), djvuBook.getPath())
         bookRecordId = booksCollection.addBook(bookRecord)
 
         val pageRenderer = NativePageRendererImpl(booksCollection, bookRecord, djvuBookSource)

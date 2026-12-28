@@ -56,6 +56,7 @@ abstract class AppDatabase : RoomDatabase() {
         @JvmStatic
         fun getInstance(context: Context): AppDatabase {
             if (appDatabase == null) {
+                context.getDatabasePath(DATABASE_NAME).parentFile?.mkdirs()
                 appDatabase = Room.databaseBuilder(context, AppDatabase::class.java, DATABASE_NAME)
                     .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                     .build()

@@ -1,8 +1,7 @@
 package com.veve.flowreader.uitest
 
 import android.content.Intent
-import android.graphics.drawable.VectorDrawable
-import android.widget.ImageButton
+import android.view.View
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.rule.ActivityTestRule
 import com.veve.flowreader.Constants
@@ -16,8 +15,6 @@ import org.junit.Test
 class ModePhoneTest : BookTest() {
 
     lateinit var pageActivity: PageActivity
-    lateinit var iconDrawableToPhone: VectorDrawable
-    lateinit var iconDrawableToBook: VectorDrawable
 
     @Rule
     @JvmField
@@ -26,12 +23,6 @@ class ModePhoneTest : BookTest() {
         true,   // initialTouchMode
         false   // launchActivity
     )
-
-    @Before
-    fun getIcons() {
-        iconDrawableToPhone = appContext.resources.getDrawable(R.drawable.ic_to_phone, null) as VectorDrawable
-        iconDrawableToBook = appContext.resources.getDrawable(R.drawable.ic_to_book, null) as VectorDrawable
-    }
 
     @Before
     fun getActivity() {
@@ -47,11 +38,9 @@ class ModePhoneTest : BookTest() {
 
     @Test
     fun testShowButton() {
-        val showButton = pageActivity.findViewById<ImageButton>(R.id.show)
-        var iconDrawable = showButton.drawable as VectorDrawable
-        assertTrue(areDrawablesIdentical(iconDrawable, iconDrawableToBook))
+        assertTrue(pageActivity.viewMode == Constants.VIEW_MODE_PHONE)
+        val showButton = pageActivity.findViewById<View>(R.id.show)
         InstrumentationRegistry.getInstrumentation().runOnMainSync { showButton.callOnClick() }
-        iconDrawable = showButton.drawable as VectorDrawable
-        assertTrue(areDrawablesIdentical(iconDrawable, iconDrawableToPhone))
+        assertTrue(pageActivity.viewMode == Constants.VIEW_MODE_ORIGINAL)
     }
 }

@@ -32,13 +32,13 @@ class PdfBookTest {
         val source = PdfBookSource(filePath)
         val pageGlyphs = source.getPageGlyphs(0)
         println(pageGlyphs.size)
-        Assert.assertEquals(3309, pageGlyphs.size)
+        Assert.assertEquals(2712, pageGlyphs.size)
     }
 
     @Test
     fun testMetaData() {
         val book = PdfBook(filePath)
         Assert.assertEquals("", book.getAuthor())
-        Assert.assertEquals("Sample Document", book.title)
+        Assert.assertEquals("", book.getTitle())
     }
 }

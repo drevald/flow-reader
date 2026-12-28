@@ -36,7 +36,7 @@ class DuplicateTest {
         firstBookFile = makeFile("first_sample.pdf")
         secondBookFile = makeFile("second_sample.pdf")
         val checksum = MD5.fileToMD5(secondBookFile.path)
-        daoAccess.deleteByChecksum(checksum)
+        daoAccess.deleteByChecksum(checksum ?: return)
     }
 
     private fun makeFile(fileName: String): File {

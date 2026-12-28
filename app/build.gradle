@@ -103,7 +103,7 @@ android {
     }
     configurations.all {
         resolutionStrategy {
-            force 'androidx.test:monitor:1.5.0'
+            force 'androidx.test:monitor:1.6.1'
         }
     }
     // CI sets TEST_BUILD_TYPE=release so instrumented tests run against the R8-minified

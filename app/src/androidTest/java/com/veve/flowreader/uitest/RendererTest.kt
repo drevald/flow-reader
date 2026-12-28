@@ -11,7 +11,7 @@ class RendererTest : BookTest() {
 
     @Test
     fun testNativeRenderer() {
-        val bookSource = PdfBookSource(bookRecord.url)
+        val bookSource = PdfBookSource(bookRecord.url!!)
         val pageRenderer = NativePageRendererImpl(booksCollection, bookRecord, bookSource)
         val bitmaps = pageRenderer.renderPage(DevicePageContext(50), 1)
         assertNotNull(bitmaps)
@@ -19,7 +19,7 @@ class RendererTest : BookTest() {
 
     @Test
     fun testNativeOriginalPageRenderer() {
-        val bookSource = PdfBookSource(bookRecord.url)
+        val bookSource = PdfBookSource(bookRecord.url!!)
         val pageRenderer = NativePageRendererImpl(booksCollection, bookRecord, bookSource)
         val bitmap: Bitmap = pageRenderer.renderOriginalPage(1)
         assertNotNull(bitmap)

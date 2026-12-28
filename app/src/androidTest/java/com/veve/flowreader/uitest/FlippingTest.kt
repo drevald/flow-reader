@@ -50,7 +50,7 @@ class FlippingTest {
     @Test
     fun testFlipping() {
         waitForPageLoad()
-        for (i in 1 until bookRecord.pagesCount) {
+        for (i in 1 until (bookRecord.pagesCount ?: 0)) {
             InstrumentationRegistry.getInstrumentation().runOnMainSync {
                 scenario!!.onActivity { a -> a.setPageNumber(i) }
             }
